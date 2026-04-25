@@ -1,0 +1,473 @@
+:root {
+    --primary-color: #c79a49;
+    --primary-hover: #b0873e;
+    --secondary-color: #f8f6f0;
+    --secondary-hover: #edeae0;
+    --text-main: #1a1a1a;
+    --text-muted: #555555;
+    --border-color: #d8d3c5;
+    --bg-main: #fdfdfc;
+    --bg-paper: #ffffff;
+    --danger: #e63946;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+/* Base Inputs */
+input, textarea {
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: inherit;
+    color: inherit;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+input:hover, textarea:hover {
+    border-color: var(--border-color);
+    background-color: var(--bg-main);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px dashed var(--border-color);
+    color: var(--text-muted);
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: rgba(37, 99, 235, 0.05);
+}
+
+.btn-icon {
+    padding: 6px;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 4px;
+}
+
+.btn-icon:hover {
+    color: var(--danger);
+    background-color: rgba(239, 68, 68, 0.1);
+}
+
+/* Layout */
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.app-header h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Invoice Paper */
+.invoice-container {
+    background-color: var(--bg-paper);
+    padding: 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.classic-header {
+    margin-bottom: 40px;
+}
+
+.top-row {
+    position: relative;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.doc-no {
+    position: absolute;
+    left: 0;
+    bottom: 5px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+
+.invoice-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1.5rem;
+    margin: 0;
+    color: var(--text-main);
+    display: inline-block;
+    padding-left: 1.5rem; /* Balance letter-spacing */
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.client-box {
+    width: 45%;
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.input-line .label {
+    width: 60px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.underline-input {
+    flex: 1;
+    border: none !important;
+    border-bottom: 1px solid var(--text-main) !important;
+    border-radius: 0 !important;
+    padding: 2px 5px !important;
+    background: transparent !important;
+}
+
+.quote-text {
+    margin-top: 30px;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.company-table {
+    width: 50%;
+}
+
+.company-table table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--text-main);
+}
+
+.company-table td {
+    border: 1px solid var(--text-main);
+    padding: 6px 10px;
+    font-size: 0.9rem;
+}
+
+.company-table .td-label {
+    text-align: center;
+    font-weight: 600;
+    width: 120px;
+    background-color: transparent;
+    letter-spacing: 0.2rem;
+}
+
+.company-table input {
+    border: none;
+    width: 100%;
+    padding: 0;
+    font-size: 0.95rem;
+    background: transparent;
+}
+
+.company-table input:hover, .company-table input:focus {
+    box-shadow: none;
+    background-color: rgba(0,0,0,0.02);
+}
+
+.rep-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stamp-container {
+    position: relative;
+    display: inline-block;
+    padding-right: 5px;
+}
+
+.stamp-img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55px;
+    height: auto;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Items Table */
+.items-wrapper {
+    margin-bottom: 40px;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table th {
+    text-align: left;
+    padding: 12px 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.items-table th:nth-child(3),
+.items-table th:nth-child(4),
+.items-table th:nth-child(5) {
+    text-align: right;
+}
+
+.items-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.item-row input {
+    font-size: 0.95rem;
+}
+
+.col-qty, .col-price, .col-amount {
+    text-align: right !important;
+}
+
+.col-amount {
+    font-weight: 600;
+    padding-right: 12px !important;
+}
+
+/* Summary */
+.invoice-summary {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.notes-section {
+    flex: 2;
+}
+
+.notes-section h3 {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.notes-section textarea {
+    width: 100%;
+    min-height: 100px;
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.totals-section {
+    flex: 1;
+    background-color: var(--bg-main);
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.grand-total {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 2px solid var(--border-color);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* Footer */
+.invoice-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 50px;
+    padding-top: 20px;
+}
+
+.bottom-logo-wrapper {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 40px;
+}
+
+.bottom-logo {
+    max-width: 500px;
+    height: auto;
+    object-fit: contain;
+}
+
+.invoice-footer p {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.signature-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.signature-area span {
+    color: var(--text-muted);
+}
+
+.signature-box {
+    width: 150px;
+    height: 40px;
+    border-bottom: 1px solid var(--text-main);
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background-color: white;
+    }
+    
+    .app-container {
+        padding: 0;
+        max-width: 100%;
+    }
+    
+    .invoice-container {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    input, textarea {
+        border: none !important;
+        resize: none;
+        background: transparent !important;
+    }
+    
+    input:focus, textarea:focus {
+        box-shadow: none;
+    }
+    
+    /* Remove placeholders in print */
+    ::-webkit-input-placeholder { color: transparent; }
+    :-moz-placeholder { color: transparent; }
+    ::-moz-placeholder { color: transparent; }
+    :-ms-input-placeholder { color: transparent; }
+}
+
+@media (max-width: 768px) {
+    .invoice-header, .client-info, .invoice-summary {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .invoice-details {
+        text-align: left;
+    }
+    
+    .details-grid {
+        justify-content: start;
+    }
+    
+    .items-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
